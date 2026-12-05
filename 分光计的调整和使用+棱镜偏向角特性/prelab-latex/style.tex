@@ -25,8 +25,7 @@
 % 中文字体回退链：
 %   1. WSL 下的 Windows 宋体/黑体（与已提交 PDF 一致）
 %   2. 系统已安装的 SimSun/SimHei（原生 Windows/macOS）
-%   3. 思源宋体/黑体 Noto Serif/Sans CJK SC（云端 Ubuntu，apt 包 fonts-noto-cjk）
-%   4. TeX Live 自带的 Fandol
+%   3. TeX Live 自带的 Fandol 宋体/黑体（云端 Ubuntu，字形比思源更接近宋体/黑体）
 \IfFileExists{/mnt/c/Windows/Fonts/simsun.ttc}{%
   \setCJKmainfont[
     Path=/mnt/c/Windows/Fonts/,
@@ -44,18 +43,12 @@
   \setCJKmainfont[BoldFont=SimHei]{SimSun}
   \setCJKsansfont[AutoFakeBold=2]{SimHei}
   \setCJKfamilyfont{zhhei}[AutoFakeBold=2]{SimHei}
-}{\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
-  % FontIndex=2 为 ttc 中的简体中文（SC）字面，避免误用日文字形
-  \defaultCJKfontfeatures{Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=2}
-  \setCJKmainfont[BoldFont=NotoSansCJK-Bold,BoldFeatures={FontIndex=2}]{NotoSerifCJK-Regular}
-  \setCJKsansfont[BoldFont=NotoSansCJK-Bold,BoldFeatures={FontIndex=2}]{NotoSansCJK-Regular}
-  \setCJKfamilyfont{zhhei}[BoldFont=NotoSansCJK-Bold,BoldFeatures={FontIndex=2}]{NotoSansCJK-Regular}
-  \defaultCJKfontfeatures{}
 }{%
-  \setCJKmainfont{FandolSong-Regular}
-  \setCJKsansfont{FandolHei-Regular}
-  \setCJKfamilyfont{zhhei}{FandolHei-Regular}
-}}}
+  % 云端无 Windows 字体时用 Fandol 宋/黑体，搭配方式与 SimSun（正文）+ SimHei（加粗、标题）一致
+  \setCJKmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}
+  \setCJKsansfont[AutoFakeBold=2]{FandolHei-Regular.otf}
+  \setCJKfamilyfont{zhhei}[AutoFakeBold=2]{FandolHei-Regular.otf}
+}}
 \providecommand{\heiti}{\CJKfamily{zhhei}}
 % 罗马数字、圈码和“╪”形叉丝符号交给中文字体排版
 \xeCJKDeclareCharClass{CJK}{"2160->"216B, "2460->"2473, "256A}

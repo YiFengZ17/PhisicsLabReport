@@ -3,9 +3,9 @@
 \usepackage[UTF8,fontset=none]{ctex}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
-\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
-  \setCJKmainfont[Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=2]{NotoSerifCJK-Regular}%
-}{\setCJKmainfont{FandolSong-Regular}}
+\IfFileExists{/mnt/c/Windows/Fonts/simsun.ttc}{%
+  \setCJKmainfont[Path=/mnt/c/Windows/Fonts/]{simsun.ttc}%
+}{\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}}{\setCJKmainfont{FandolSong-Regular.otf}}}
 \setmainfont{TeX Gyre Termes}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, font=\small, ray/.style={thick,->}]
