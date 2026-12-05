@@ -1,0 +1,72 @@
+% 原理示意图：左为反射法测顶角，右为最小偏向角光路（按 A=60°、n=1.6 计算几何）
+\documentclass[border=4pt]{standalone}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
+  \setCJKmainfont[Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=2]{NotoSerifCJK-Regular}%
+}{\setCJKmainfont{FandolSong-Regular}}
+\setmainfont{TeX Gyre Termes}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\small, ray/.style={thick,->}]
+  % ---------- 左：反射法测顶角 ----------
+  \begin{scope}
+    % 平行光管
+    \draw[fill=gray!15] (-0.55,1.0) rectangle (0.55,2.3);
+    \node at (0,2.55) {平行光管};
+    % 三棱镜
+    \coordinate (A) at (0,0.3);
+    \coordinate (B) at (-0.75,-1.0);
+    \coordinate (C) at (0.75,-1.0);
+    \draw[thick,fill=blue!6] (A) -- (B) -- (C) -- cycle;
+    \node[above right=-1pt] at (A) {$A$};
+    \node[below left=-1pt] at (B) {$B$};
+    \node[below right=-1pt] at (C) {$C$};
+    % 入射平行光
+    \draw[ray] (-0.4,1.0) -- (-0.4,-0.393);
+    \draw[ray] (0.4,1.0) -- (0.4,-0.393);
+    % 反射光
+    \draw[ray] (-0.4,-0.393) -- ++(-150:2.6) coordinate (L);
+    \draw[ray] (0.4,-0.393) -- ++(-30:2.6) coordinate (R);
+    \node[below left=-2pt] at (L) {望远镜（左）};
+    \node[below right=-2pt] at (R) {望远镜（右）};
+    % 反射光反向延长线及夹角
+    \draw[densely dashed,gray] (-0.4,-0.393) -- (0,-0.162) -- (0.4,-0.393);
+    \draw[<->] (0,-0.162) ++(-150:1.9) arc[start angle=-150,end angle=-30,radius=1.9];
+    \node at (0,-2.35) {$\varphi=2\angle A$};
+  \end{scope}
+
+  % ---------- 右：最小偏向角光路 ----------
+  \begin{scope}[xshift=6.6cm,yshift=-1.3cm]
+    \coordinate (A2) at (0,2.598);
+    \coordinate (B2) at (-1.5,0);
+    \coordinate (C2) at (1.5,0);
+    \draw[thick,fill=blue!6] (A2) -- (B2) -- (C2) -- cycle;
+    \node[above] at (A2) {$A$};
+    \node[below left=-1pt] at (B2) {$B$};
+    \node[below right=-1pt] at (C2) {$C$};
+    \coordinate (P) at (-0.9226,1);
+    \coordinate (Q) at (0.9226,1);
+    % 法线
+    \draw[densely dotted] (P) ++(150:0.9) -- ++(-30:1.6);
+    \draw[densely dotted] (Q) ++(30:0.9) -- ++(-150:1.6);
+    % 光线
+    \draw[ray] (P) ++(-156.87:2.0) -- (P);
+    \draw[thick] (P) -- (Q);
+    \draw[ray] (Q) -- ++(-23.13:2.0);
+    % 入射光延长线与偏向角
+    \draw[densely dashed,gray] (P) -- ++(23.13:3.8);
+    \draw[->] (0,1.394) ++(-23.13:2.6) arc[start angle=-23.13,end angle=23.13,radius=2.6];
+    \node at (3.0,1.394) {$\delta_{\min}$};
+    % 入射角 i、折射角 r
+    \draw (P) ++(150:0.55) arc[start angle=150,end angle=203.13,radius=0.55];
+    \node at ($(P)+(176:0.78)$) {$i$};
+    \draw (P) ++(-30:0.5) arc[start angle=-30,end angle=0,radius=0.5];
+    \node at ($(P)+(-14:0.72)$) {$r$};
+    \draw (Q) ++(30:0.55) arc[start angle=30,end angle=-23.13,radius=0.55];
+    \node at ($(Q)+(4:0.78)$) {$i'$};
+    \draw (Q) ++(-150:0.5) arc[start angle=-150,end angle=-180,radius=0.5];
+    \node at ($(Q)+(-166:0.72)$) {$r'$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
